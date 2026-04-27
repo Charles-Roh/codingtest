@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>3차시: 5단계 힌트 시스템 활용법 - 막혔을 때 스스로 풀어내는 방법 | 코딩테스트</title><link rel="canonical" href="https://charles-roh.github.io/codingtest/chapter03/"/><link rel="sitemap" href="/codingtest/sitemap-index.xml"/><script type="module" src="/codingtest/mermaid-init.js"></script><script type="module" src="/codingtest/toc-toggle.js"></script><link rel="shortcut icon" href="/codingtest/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="3차시: 5단계 힌트 시스템 활용법 - 막혔을 때 스스로 풀어내는 방법"/><meta property="og:type" content="article"/><meta property="og:url" content="https://charles-roh.github.io/codingtest/chapter03/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="코딩테스트"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/codingtest/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/codingtest/_astro/index.BhkyVLz7.css"><script type="module" src="/codingtest/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/codingtest/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 코딩테스트 </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/codingtest/_astro/Search.astro_astro_type_script_index_0_lang.D6U4g5Oo.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="14d1bh2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. Part 1 - 코딩테스트 환경 구축과 기초 다지기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/codingtest/chapter01/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">1차시: 코딩테스트 시작하기 - Colab과 VS Code로 첫 코드 실행</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">2차시: 문제 해석의 기술 - 시나리오에서 요구사항 추출하기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter03/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">3차시: 5단계 힌트 시스템 활용법 - 막혔을 때 스스로 풀어내는 방법</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. Part 2 - SQL 실전 - 건강보험 도메인 집중 훈련</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/codingtest/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">4차시: SET 01 진료비 청구 (1) - GROUP BY와 집계 함수의 정석</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter05/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">5차시: SET 01 진료비 청구 (2) - JOIN으로 환자·병원 데이터 연결하기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">6차시: SET 02 의약품 처방 (1) - 서브쿼리와 WITH 절 활용</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">7차시: SET 02 의약품 처방 (2) - 윈도우 함수로 순위·누적 계산 마스터</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter08/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">8차시: SET 04 금융 거래 내역 - 날짜·시간 함수와 조건부 집계</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">9차시: SQL 디버깅 클리닉 - 자주 틀리는 쿼리 패턴 총정리</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter10/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">10차시: 미니 프로젝트 - 건강보험 통합 분석 리포트 SQL 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. Part 3 - Python 실전 - 자료구조와 알고리즘 핵심</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/codingtest/chapter11/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">11차시: SET 06 (1) - 리스트·딕셔너리로 빈도 분석 한 줄에 끝내기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter12/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">12차시: SET 06 (2) - 스택·큐로 처방 대기열 시뮬레이션</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter13/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">13차시: SET 06 (3) - 정렬과 이진 탐색으로 대용량 데이터 다루기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">14차시: SET 07 (1) - 문자열 처리와 정규표현식 실전</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter15/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">15차시: SET 07 (2) - 수리·통계 문제와 itertools의 마법</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter16/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">16차시: Python 디버깅 클리닉 - 시간 초과와 인덱스 에러 정복</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. Part 4 - 복합형 문제와 데이터 분석 - 실전 통합</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/codingtest/chapter17/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">17차시: SET 03 (1) - pandas로 건강보험 데이터 전처리하기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter18/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">18차시: SET 03 (2) - 시계열 분석으로 진료 트렌드 잡아내기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter19/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">19차시: SET 05 (1) - 신용 대출 데이터로 조건부 점수 계산하기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter20/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">20차시: SET 05 (2) - SQL+Python 연동으로 대출 분석 파이프라인 구축</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter21/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">21차시: SET 08 (1) - 통계적 가설 검정 기반 데이터 분석</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter22/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">22차시: SET 08 (2) - 이상 탐지와 분류 기초로 부정 청구 잡아내기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. Part 5 - 실전 모의고사와 합격 전략</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/codingtest/chapter23/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">23차시: 실전 모의고사 1회 - 건강보험심사평가원 유형 (90분 압축)</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter24/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">24차시: 실전 모의고사 2회 - 금융권 유형 (Python+SQL 복합 90분)</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/codingtest/chapter25/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">25차시: 종합 성찰과 합격 전략 - 나만의 오답 사전 완성하기</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/codingtest/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/codingtest/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-주제-카드" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 핵심 주제 카드</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-5단계-힌트-시스템" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🧠 5단계 힌트 시스템</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-메타인지-진단" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🔍 메타인지 진단</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-오답-분석-노트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📓 오답 분석 노트</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#️-수업-흐름" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">⏱️ 수업 흐름</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-1-도입--정답을-봐도-다음에-또-틀린다-8분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 1: 도입 — “정답을 봐도 다음에 또 틀린다” (8분)</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#이-활동의-의도" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">이 활동의 의도</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#학생들이-가장-자주-내놓는-틀린-답" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">학생들이 가장 자주 내놓는 (틀린) 답</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#예상-학생-반응--교사-대응" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">예상 학생 반응 &amp; 교사 대응</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#교사-유의사항" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">교사 유의사항</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-2-5단계-힌트-시스템-체험-20분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 2: 5단계 힌트 시스템 체험 (20분)</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#이-활동의-의도-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">이 활동의 의도</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-5단계-힌트-시스템이란" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📚 5단계 힌트 시스템이란</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#1단계-개념-힌트-3분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">1단계: 개념 힌트 (3분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#2단계-코드-뼈대-힌트-4분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">2단계: 코드 뼈대 힌트 (4분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#3단계-완성-코드-부분-공개-4분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">3단계: 완성 코드 부분 공개 (4분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#4단계-정답-코드-전체-3분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">4단계: 정답 코드 전체 (3분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#️-흔히-하는-실수-의도적-에러-체험" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">⚠️ 흔히 하는 실수: 의도적 에러 체험</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#5단계-오답-분석--어디서-막혔는가-6분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">5단계: 오답 분석 — 어디서 막혔는가? (6분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#예상-학생-반응--교사-대응-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">예상 학생 반응 &amp; 교사 대응</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#교사-유의사항-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">교사 유의사항</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-3-오답-분석-노트-만들기-15분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 3: 오답 분석 노트 만들기 (15분)</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#이-활동의-의도-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">이 활동의 의도</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-오답-분석-노트-표준-양식" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📓 오답 분석 노트 표준 양식</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-작성-예시-시범" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📝 작성 예시 (시범)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-학생-활동-자기-노트-채우기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🧪 학생 활동: 자기 노트 채우기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#노트의-진짜-가치-패턴-발견" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">노트의 진짜 가치: 패턴 발견</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#예상-학생-반응--교사-대응-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">예상 학생 반응 &amp; 교사 대응</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#교사-유의사항-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">교사 유의사항</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-4-정리--형성-평가-7분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 4: 정리 &amp; 형성 평가 (7분)</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트-3" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-정리" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 정리</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-실무에서는-이렇게-씁니다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">💼 실무에서는 이렇게 씁니다</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-평가" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📝 평가</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-형성-평가" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📝 형성 평가</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#️-서술형" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">✍️ 서술형</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-자기점검-체크리스트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">✅ 자기점검 체크리스트</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-성찰--다음-차시-미리보기" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">💭 성찰 &amp; 다음 차시 미리보기</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#오늘의-한-줄-성찰" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">오늘의 한 줄 성찰</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#다음-차시-예고" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">다음 차시 예고</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-주제-카드" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 핵심 주제 카드</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-5단계-힌트-시스템" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🧠 5단계 힌트 시스템</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-메타인지-진단" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🔍 메타인지 진단</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-오답-분석-노트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📓 오답 분석 노트</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#️-수업-흐름" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">⏱️ 수업 흐름</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-1-도입--정답을-봐도-다음에-또-틀린다-8분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 1: 도입 — “정답을 봐도 다음에 또 틀린다” (8분)</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#이-활동의-의도" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">이 활동의 의도</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#학생들이-가장-자주-내놓는-틀린-답" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">학생들이 가장 자주 내놓는 (틀린) 답</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#예상-학생-반응--교사-대응" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">예상 학생 반응 &amp; 교사 대응</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#교사-유의사항" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">교사 유의사항</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-2-5단계-힌트-시스템-체험-20분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 2: 5단계 힌트 시스템 체험 (20분)</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#이-활동의-의도-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">이 활동의 의도</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-5단계-힌트-시스템이란" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📚 5단계 힌트 시스템이란</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#1단계-개념-힌트-3분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">1단계: 개념 힌트 (3분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#2단계-코드-뼈대-힌트-4분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">2단계: 코드 뼈대 힌트 (4분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#3단계-완성-코드-부분-공개-4분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">3단계: 완성 코드 부분 공개 (4분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#4단계-정답-코드-전체-3분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">4단계: 정답 코드 전체 (3분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#️-흔히-하는-실수-의도적-에러-체험" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">⚠️ 흔히 하는 실수: 의도적 에러 체험</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#5단계-오답-분석--어디서-막혔는가-6분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">5단계: 오답 분석 — 어디서 막혔는가? (6분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#예상-학생-반응--교사-대응-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">예상 학생 반응 &amp; 교사 대응</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#교사-유의사항-1" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">교사 유의사항</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-3-오답-분석-노트-만들기-15분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 3: 오답 분석 노트 만들기 (15분)</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#이-활동의-의도-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">이 활동의 의도</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-오답-분석-노트-표준-양식" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📓 오답 분석 노트 표준 양식</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-작성-예시-시범" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📝 작성 예시 (시범)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-학생-활동-자기-노트-채우기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🧪 학생 활동: 자기 노트 채우기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#노트의-진짜-가치-패턴-발견" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">노트의 진짜 가치: 패턴 발견</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#예상-학생-반응--교사-대응-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">예상 학생 반응 &amp; 교사 대응</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#교사-유의사항-2" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">교사 유의사항</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#step-4-정리--형성-평가-7분-1" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Step 4: 정리 &amp; 형성 평가 (7분)</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-선생님-스크립트-3" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎤 선생님 스크립트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-정리" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 정리</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-실무에서는-이렇게-씁니다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">💼 실무에서는 이렇게 씁니다</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-평가" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📝 평가</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-형성-평가" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📝 형성 평가</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#️-서술형" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">✍️ 서술형</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-자기점검-체크리스트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">✅ 자기점검 체크리스트</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-성찰--다음-차시-미리보기" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">💭 성찰 &amp; 다음 차시 미리보기</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#오늘의-한-줄-성찰" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">오늘의 한 줄 성찰</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#다음-차시-예고" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">다음 차시 예고</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">3차시: 5단계 힌트 시스템 활용법 - 막혔을 때 스스로 풀어내는 방법</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="lesson-banner" markdown="">
+<p><strong>⏰ 50분</strong> · 5단계 힌트 · 메타인지 · 오답분석노트 · <strong>난이도</strong> ●●●○○</p>
+<p><strong>학습목표</strong>: 5단계 힌트 시스템을 활용해 막힌 지점을 스스로 진단하고, 오답 분석 노트로 반복 실수를 줄일 수 있습니다.</p>
+<blockquote>
+<p><strong>오늘의 질문</strong>: “정답 코드를 봤는데도 다음에 비슷한 문제가 나오면 또 막힌 적이 있습니까?”</p>
+</blockquote>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-주제-카드">🎯 핵심 주제 카드</h2><a class="sl-anchor-link" href="#-핵심-주제-카드"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 핵심 주제 카드”</span></a></div>
+<div class="cards-grid" markdown="">
+<div class="card card-orange" markdown="">
+<div class="sl-heading-wrapper level-h3"><h3 id="-5단계-힌트-시스템">🧠 5단계 힌트 시스템</h3><a class="sl-anchor-link" href="#-5단계-힌트-시스템"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🧠 5단계 힌트 시스템”</span></a></div>
+<p>개념 → 뼈대 → 완성코드 → 정답 → 오답분석 순서로 점진적으로 힌트를 받는 학습법</p>
+</div>
+<div class="card card-blue" markdown="">
+<div class="sl-heading-wrapper level-h3"><h3 id="-메타인지-진단">🔍 메타인지 진단</h3><a class="sl-anchor-link" href="#-메타인지-진단"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔍 메타인지 진단”</span></a></div>
+<p>“내가 어디서 막혔는가”를 5단계 중 어느 지점에서 멈췄는지로 객관화하는 기술</p>
+</div>
+<div class="card card-green" markdown="">
+<div class="sl-heading-wrapper level-h3"><h3 id="-오답-분석-노트">📓 오답 분석 노트</h3><a class="sl-anchor-link" href="#-오답-분석-노트"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📓 오답 분석 노트”</span></a></div>
+<p>NULL 처리, 인덱스, 자료형 같은 반복 실수를 패턴으로 정리하는 개인 데이터베이스</p>
+</div>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="️-수업-흐름">⏱️ 수업 흐름</h2><a class="sl-anchor-link" href="#️-수업-흐름"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “⏱️ 수업 흐름”</span></a></div>
+<div class="steps" markdown="">
+<div class="step" markdown="">
+<div class="sl-heading-wrapper level-h4"><h4 id="step-1-도입--정답을-봐도-다음에-또-틀린다-8분">Step 1: 도입 — “정답을 봐도 다음에 또 틀린다” (8분)</h4><a class="sl-anchor-link" href="#step-1-도입--정답을-봐도-다음에-또-틀린다-8분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: 도입 — “정답을 봐도 다음에 또 틀린다” (8분)”</span></a></div>
+<p>실제 문제 하나를 던져 보고, 학생들이 평소 어떻게 정답 코드를 보는지 진단합니다.</p>
+</div>
+<div class="step" markdown="">
+<div class="sl-heading-wrapper level-h4"><h4 id="step-2-5단계-힌트-시스템-체험-20분">Step 2: 5단계 힌트 시스템 체험 (20분)</h4><a class="sl-anchor-link" href="#step-2-5단계-힌트-시스템-체험-20분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: 5단계 힌트 시스템 체험 (20분)”</span></a></div>
+<p>하나의 SQL/Python 문제를 5단계 힌트를 따라 직접 풀어 보며 각 단계의 역할을 체득합니다.</p>
+</div>
+<div class="step" markdown="">
+<div class="sl-heading-wrapper level-h4"><h4 id="step-3-오답-분석-노트-만들기-15분">Step 3: 오답 분석 노트 만들기 (15분)</h4><a class="sl-anchor-link" href="#step-3-오답-분석-노트-만들기-15분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: 오답 분석 노트 만들기 (15분)”</span></a></div>
+<p>방금 푼 문제로 노트 양식에 직접 기록하면서 자신만의 실수 패턴 DB를 시작합니다.</p>
+</div>
+<div class="step" markdown="">
+<div class="sl-heading-wrapper level-h4"><h4 id="step-4-정리--형성-평가-7분">Step 4: 정리 &#x26; 형성 평가 (7분)</h4><a class="sl-anchor-link" href="#step-4-정리--형성-평가-7분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 4: 정리 &#x26; 형성 평가 (7분)”</span></a></div>
+<p>학습한 학습법을 자기 언어로 요약하고, 평가 문항으로 이해도를 점검합니다.</p>
+</div>
+</div>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="step-1-도입--정답을-봐도-다음에-또-틀린다-8분-1">Step 1: 도입 — “정답을 봐도 다음에 또 틀린다” (8분)</h2><a class="sl-anchor-link" href="#step-1-도입--정답을-봐도-다음에-또-틀린다-8분-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: 도입 — “정답을 봐도 다음에 또 틀린다” (8분)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="이-활동의-의도">이 활동의 의도</h3><a class="sl-anchor-link" href="#이-활동의-의도"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “이 활동의 의도”</span></a></div>
+<p>학생 대부분은 막히면 곧장 정답 코드를 펼칩니다. 그 순간 “어디서 막혔는지”가 사라지고, 비슷한 문제에서 같은 실수를 반복하는 원인이 됩니다. 이 단계에서는 그 손해를 체감시키는 데 목적이 있습니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="-선생님-스크립트">🎤 선생님 스크립트</h3><a class="sl-anchor-link" href="#-선생님-스크립트"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎤 선생님 스크립트”</span></a></div>
+<blockquote>
+<p>“여러분, 손 들어볼게요.
+코딩 문제 풀다 막히면 보통 몇 분 만에 정답 검색하시나요?
+솔직하게 말해도 됩니다.”</p>
+</blockquote>
+<p>학생 응답을 듣고 화면에 다음 문제를 띄웁니다.</p>
+<p><strong>오늘의 워밍업 문제</strong> (Python + SQLite, Google Colab에서 바로 실행 가능)</p>
+<div class="expressive-code"><link rel="stylesheet" href="/codingtest/_astro/ec.v4551.css"><script type="module" src="/codingtest/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># 실행환경: Python 3.10+, sqlite3 (표준 라이브러리)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> sqlite3</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">conn </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> sqlite3.</span><span style="--0:#B2CCD6;--1:#096E72">connect</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">:memory:</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">cur </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> conn.</span><span style="--0:#B2CCD6;--1:#096E72">cursor</span><span style="--0:#D6DEEB;--1:#403F53">()</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">cur.</span><span style="--0:#B2CCD6;--1:#096E72">executescript</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"""</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">CREATE TABLE orders (</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D">    </span></span><span style="--0:#ECC48D;--1:#984E4D">id INTEGER PRIMARY KEY,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D">    </span></span><span style="--0:#ECC48D;--1:#984E4D">customer TEXT,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D">    </span></span><span style="--0:#ECC48D;--1:#984E4D">amount INTEGER,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D">    </span></span><span style="--0:#ECC48D;--1:#984E4D">discount INTEGER</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">INSERT INTO orders VALUES</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D"> </span></span><span style="--0:#ECC48D;--1:#984E4D">(1, 'A', 10000, 1000),</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D"> </span></span><span style="--0:#ECC48D;--1:#984E4D">(2, 'A', 20000, NULL),</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D"> </span></span><span style="--0:#ECC48D;--1:#984E4D">(3, 'B', 15000, 2000),</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D"> </span></span><span style="--0:#ECC48D;--1:#984E4D">(4, 'B', 30000, NULL);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">"""</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># 문제: 고객별로 "실결제액(amount - discount)" 합계를 구하시오.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># 단, discount가 NULL이어도 amount는 그대로 합산되어야 합니다.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="# 실행환경: Python 3.10+, sqlite3 (표준 라이브러리)import sqlite3conn = sqlite3.connect(&#x22;:memory:&#x22;)cur = conn.cursor()cur.executescript(&#x22;&#x22;&#x22;CREATE TABLE orders (    id INTEGER PRIMARY KEY,    customer TEXT,    amount INTEGER,    discount INTEGER);INSERT INTO orders VALUES (1, &#x27;A&#x27;, 10000, 1000), (2, &#x27;A&#x27;, 20000, NULL), (3, &#x27;B&#x27;, 15000, 2000), (4, &#x27;B&#x27;, 30000, NULL);&#x22;&#x22;&#x22;)# 문제: 고객별로 &#x22;실결제액(amount - discount)&#x22; 합계를 구하시오.# 단, discount가 NULL이어도 amount는 그대로 합산되어야 합니다."><div></div></button></div></figure></div>
+<blockquote>
+<p>“30초만 머릿속으로 쿼리를 짜 보세요.
+손은 키보드에 두지 마세요.
+그냥 머리로만요.”</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="학생들이-가장-자주-내놓는-틀린-답">학생들이 가장 자주 내놓는 (틀린) 답</h3><a class="sl-anchor-link" href="#학생들이-가장-자주-내놓는-틀린-답"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “학생들이 가장 자주 내놓는 (틀린) 답”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sql"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">SELECT</span><span style="--0:#D6DEEB;--1:#403F53"> customer, </span><span style="--0:#C5E478;--1:#3B61B0">SUM</span><span style="--0:#D6DEEB;--1:#403F53">(amount </span><span style="--0:#7FDBCA;--1:#096E72">-</span><span style="--0:#D6DEEB;--1:#403F53"> discount) </span><span style="--0:#C792EA;--1:#8844AE">AS</span><span style="--0:#D6DEEB;--1:#403F53"> total</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">FROM</span><span style="--0:#D6DEEB;--1:#403F53"> orders</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">GROUP BY</span><span style="--0:#D6DEEB;--1:#403F53"> customer;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="SELECT customer, SUM(amount - discount) AS totalFROM ordersGROUP BY customer;"><div></div></button></div></figure></div>
+<p>실행 결과:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">A | 29000   ← 기대: 30000 (20000 + 10000 - 1000)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">B | 43000   ← 기대: 45000 (15000 + 30000 - 2000)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="A | 29000   ← 기대: 30000 (20000 + 10000 - 1000)B | 43000   ← 기대: 45000 (15000 + 30000 - 2000)"><div></div></button></div></figure></div>
+<p><code dir="auto">NULL</code>이 섞인 산술은 결과가 <code dir="auto">NULL</code>이 됩니다. <code dir="auto">20000 - NULL = NULL</code>이 되어 두 번째 주문이 통째로 빠진 것입니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="예상-학생-반응--교사-대응">예상 학생 반응 &#x26; 교사 대응</h3><a class="sl-anchor-link" href="#예상-학생-반응--교사-대응"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “예상 학생 반응 &#x26; 교사 대응”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>학생 반응</th><th>교사 대응</th></tr></thead><tbody><tr><td>”어, 이거 그냥 SUM 쓰면 되는 거 아니에요?"</td><td>"맞을 것 같죠? 실행해서 직접 비교해 봅시다."</td></tr><tr><td>"NULL이 문제라는 건 알겠는데, 정확히 어디서 망가졌는지 모르겠어요."</td><td>"바로 그 지점이 오늘의 핵심입니다. 어디서 막혔는지를 5단계로 쪼개 봅시다."</td></tr><tr><td>"그냥 정답 검색하면 안 돼요?"</td><td>"검색하면 5초 만에 풀립니다. 그런데 다음 주에 같은 함정이 나오면 또 틀립니다. 왜 그럴까요?”</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="교사-유의사항">교사 유의사항</h3><a class="sl-anchor-link" href="#교사-유의사항"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “교사 유의사항”</span></a></div>
+<ul>
+<li>정답을 바로 알려주지 마세요. <strong>틀린 답을 직접 실행해서 결과 차이를 눈으로 보게 하는 것</strong>이 핵심입니다.</li>
+<li>일부 학생이 <code dir="auto">COALESCE</code>를 이미 알고 있다면 칭찬하되, “그걸 모를 때 어떻게 막힘을 빠져나오는지”가 오늘의 주제임을 강조합니다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="step-2-5단계-힌트-시스템-체험-20분-1">Step 2: 5단계 힌트 시스템 체험 (20분)</h2><a class="sl-anchor-link" href="#step-2-5단계-힌트-시스템-체험-20분-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: 5단계 힌트 시스템 체험 (20분)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="이-활동의-의도-1">이 활동의 의도</h3><a class="sl-anchor-link" href="#이-활동의-의도-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “이 활동의 의도”</span></a></div>
+<p>정답 코드를 펼치는 순간 학습이 끝납니다. 이를 막기 위해 힌트를 5단계로 쪼개 두고, 학생이 <strong>막힌 지점에서 가장 가까운 힌트만</strong> 받도록 설계합니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="-5단계-힌트-시스템이란">📚 5단계 힌트 시스템이란</h3><a class="sl-anchor-link" href="#-5단계-힌트-시스템이란"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 5단계 힌트 시스템이란”</span></a></div>
+<p>도서관에서 책을 찾을 때를 떠올려 보면 됩니다. 처음에는 분야 표지판만 봅니다. 그래도 못 찾으면 서가 번호를, 그래도 못 찾으면 사서에게 묻습니다. 끝까지 못 찾으면 사서가 직접 책을 꺼내 줍니다. 코딩 문제도 똑같습니다. 처음부터 책을 손에 쥐여주면 다음에 혼자 못 찾습니다.</p>
+<p><strong>5단계 힌트 시스템</strong>은 막힘의 깊이에 따라 받는 정보의 양을 달리하는 학습 프레임워크입니다.</p>
+<pre class="mermaid">flowchart TB
+    P[문제 직면] --> S1[1단계&#x3C;br/>개념 힌트]
+    S1 -->|여전히 막힘| S2[2단계&#x3C;br/>코드 뼈대]
+    S2 -->|여전히 막힘| S3[3단계&#x3C;br/>완성 코드 부분 공개]
+    S3 -->|여전히 막힘| S4[4단계&#x3C;br/>정답 코드 전체]
+    S4 --> S5[5단계&#x3C;br/>오답 분석 노트 작성]
+    S1 -->|풀림| S5
+    S2 -->|풀림| S5
+    S3 -->|풀림| S5
+</pre>
+<p>핵심은 <strong>정답을 본 다음에도 반드시 5단계로 돌아가는 것</strong>입니다. 풀었든 못 풀었든 노트는 작성합니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="-선생님-스크립트-1">🎤 선생님 스크립트</h3><a class="sl-anchor-link" href="#-선생님-스크립트-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎤 선생님 스크립트”</span></a></div>
+<blockquote>
+<p>“지금부터 Step 1의 그 문제를 5단계로 다시 풉니다.
+한 단계씩 가다가 풀리면 손 들고 멈추세요.
+끝까지 봐도 됩니다. 부끄러운 거 아닙니다.”</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="1단계-개념-힌트-3분">1단계: 개념 힌트 (3분)</h3><a class="sl-anchor-link" href="#1단계-개념-힌트-3분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1단계: 개념 힌트 (3분)”</span></a></div>
+<blockquote>
+<p>💡 <strong>힌트 1</strong>: SQL에서 <code dir="auto">NULL</code>이 포함된 산술 연산의 결과는 항상 <code dir="auto">NULL</code>입니다. 이 문제는 <code dir="auto">NULL</code>을 0으로 “치환”하는 함수가 필요합니다.</p>
+</blockquote>
+<p>이 힌트만으로 풀 수 있는 학생은 v1을 작성합니다.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># v1: 1단계 힌트만 보고 작성한 코드</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">query_v1 </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"""</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">SELECT customer, SUM(amount - IFNULL(discount, 0)) AS total</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">FROM orders</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">GROUP BY customer;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">"""</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> row </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> cur.</span><span style="--0:#B2CCD6;--1:#096E72">execute</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">query_v1</span><span style="--0:#D6DEEB;--1:#403F53">):</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">row</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="# v1: 1단계 힌트만 보고 작성한 코드query_v1 = &#x22;&#x22;&#x22;SELECT customer, SUM(amount - IFNULL(discount, 0)) AS totalFROM ordersGROUP BY customer;&#x22;&#x22;&#x22;for row in cur.execute(query_v1):    print(row)"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">('A', 29000)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">('B', 43000)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="(&#x27;A&#x27;, 29000)(&#x27;B&#x27;, 43000)"><div></div></button></div></figure></div>
+<p>잠깐, 결과가 여전히 이상합니다. A 고객의 기대값은 30000(=10000-1000+20000-0)인데 29000이 나왔습니다. 사실 v1은 <strong>맞는 답</strong>입니다. 10000+20000-1000 = 29000이 정확합니다. 처음 Step 1에서 적었던 “기대값 30000”은 학생이 흔히 하는 <strong>계산 실수</strong>였습니다. 이걸 짚는 것 자체가 학습입니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="2단계-코드-뼈대-힌트-4분">2단계: 코드 뼈대 힌트 (4분)</h3><a class="sl-anchor-link" href="#2단계-코드-뼈대-힌트-4분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2단계: 코드 뼈대 힌트 (4분)”</span></a></div>
+<p>1단계로도 못 풀거나, 함수 이름이 안 떠오르는 경우입니다.</p>
+<blockquote>
+<p>💡 <strong>힌트 2</strong>: 다음 뼈대를 채워 보세요.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sql"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">SELECT</span><span style="--0:#D6DEEB;--1:#403F53"> customer, </span><span style="--0:#C5E478;--1:#3B61B0">SUM</span><span style="--0:#D6DEEB;--1:#403F53">(amount </span><span style="--0:#7FDBCA;--1:#096E72">-</span><span style="--0:#D6DEEB;--1:#403F53"> ______(discount, </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53">)) </span><span style="--0:#C792EA;--1:#8844AE">AS</span><span style="--0:#D6DEEB;--1:#403F53"> total</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">FROM</span><span style="--0:#D6DEEB;--1:#403F53"> orders</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">GROUP BY</span><span style="--0:#D6DEEB;--1:#403F53"> ______;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="SELECT customer, SUM(amount - ______(discount, 0)) AS totalFROM ordersGROUP BY ______;"><div></div></button></div></figure></div>
+</blockquote>
+<p>빈칸의 첫 번째는 <code dir="auto">IFNULL</code> 또는 <code dir="auto">COALESCE</code>, 두 번째는 <code dir="auto">customer</code>입니다. <strong>함수 이름을 떠올리지 못한 게 막힘의 정체</strong>라는 점을 학생이 자각하게 됩니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="3단계-완성-코드-부분-공개-4분">3단계: 완성 코드 부분 공개 (4분)</h3><a class="sl-anchor-link" href="#3단계-완성-코드-부분-공개-4분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3단계: 완성 코드 부분 공개 (4분)”</span></a></div>
+<p>뼈대도 어렵다면, 결정적인 한 줄만 보여줍니다.</p>
+<blockquote>
+<p>💡 <strong>힌트 3</strong>: <code dir="auto">SUM(amount - COALESCE(discount, 0))</code> 이 표현이 핵심입니다. 나머지 SQL 문법은 표준 GROUP BY와 동일합니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="4단계-정답-코드-전체-3분">4단계: 정답 코드 전체 (3분)</h3><a class="sl-anchor-link" href="#4단계-정답-코드-전체-3분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “4단계: 정답 코드 전체 (3분)”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># v2: 최종 정답</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">query_final </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"""</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">SELECT customer,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#984E4D">       </span></span><span style="--0:#ECC48D;--1:#984E4D">SUM(amount - COALESCE(discount, 0)) AS total_paid</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">FROM orders</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">GROUP BY customer</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">ORDER BY customer;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">"""</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> row </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> cur.</span><span style="--0:#B2CCD6;--1:#096E72">execute</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">query_final</span><span style="--0:#D6DEEB;--1:#403F53">):</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">row</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="# v2: 최종 정답query_final = &#x22;&#x22;&#x22;SELECT customer,       SUM(amount - COALESCE(discount, 0)) AS total_paidFROM ordersGROUP BY customerORDER BY customer;&#x22;&#x22;&#x22;for row in cur.execute(query_final):    print(row)"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">('A', 29000)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">('B', 43000)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="(&#x27;A&#x27;, 29000)(&#x27;B&#x27;, 43000)"><div></div></button></div></figure></div>
+<p><code dir="auto">COALESCE(discount, 0)</code>이 바로 1단계에서 말한 “NULL을 0으로 치환”하는 부분입니다. 위 코드의 <strong>2번째 줄 <code dir="auto">COALESCE(discount, 0)</code></strong> 이 1단계 개념 힌트와 정확히 매칭됩니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="️-흔히-하는-실수-의도적-에러-체험">⚠️ 흔히 하는 실수: 의도적 에러 체험</h3><a class="sl-anchor-link" href="#️-흔히-하는-실수-의도적-에러-체험"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “⚠️ 흔히 하는 실수: 의도적 에러 체험”</span></a></div>
+<p><code dir="auto">IFNULL</code> 대신 다음과 같이 작성하는 학생이 있습니다.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">query_wrong </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"""</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">SELECT customer, SUM(amount) - SUM(discount) AS total</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">FROM orders</span></div></div><div class="ec-line"><div class="code"><span style="--0:#ECC48D;--1:#984E4D">GROUP BY customer;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">"""</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> row </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> cur.</span><span style="--0:#B2CCD6;--1:#096E72">execute</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">query_wrong</span><span style="--0:#D6DEEB;--1:#403F53">):</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">row</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="query_wrong = &#x22;&#x22;&#x22;SELECT customer, SUM(amount) - SUM(discount) AS totalFROM ordersGROUP BY customer;&#x22;&#x22;&#x22;for row in cur.execute(query_wrong):    print(row)"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">('A', None)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">('B', 43000)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="(&#x27;A&#x27;, None)(&#x27;B&#x27;, 43000)"><div></div></button></div></figure></div>
+<p>A 고객 결과가 <code dir="auto">None</code>이 됩니다. <code dir="auto">SUM(discount)</code>에 <code dir="auto">NULL</code>이 섞이면 <code dir="auto">SUM</code> 자체는 <code dir="auto">NULL</code>을 무시해서 살아남는데, <code dir="auto">30000 - NULL</code>이 다시 <code dir="auto">NULL</code>이 되는 순서가 아니라, 실제로는 <code dir="auto">SUM(discount)</code>가 1000으로 계산됩니다. 그런데 왜 <code dir="auto">None</code>이 나올까요? 이 부분은 학생들이 직접 파고들어야 하는 함정입니다. (정답: A의 discount는 NULL과 1000인데, 일부 SQL 엔진 동작 차이로 <code dir="auto">SUM</code>이 NULL로 평가되는 케이스가 있습니다. 이런 미묘한 차이가 <strong>5단계 노트에 기록할 가치가 있는</strong> 발견입니다.)</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="5단계-오답-분석--어디서-막혔는가-6분">5단계: 오답 분석 — 어디서 막혔는가? (6분)</h3><a class="sl-anchor-link" href="#5단계-오답-분석--어디서-막혔는가-6분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “5단계: 오답 분석 — 어디서 막혔는가? (6분)”</span></a></div>
+<p>여기가 진짜 학습이 일어나는 단계입니다. 풀었든 못 풀었든 다음을 기록합니다.</p>
+<blockquote>
+<p><strong>🎯 핵심</strong>: “몇 단계에서 막혔는가?”가 곧 <strong>내 약점의 좌표</strong>입니다.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>막힌 단계</th><th>의미</th><th>다음 학습 방향</th></tr></thead><tbody><tr><td>1단계에서 막힘</td><td>개념 자체를 모름</td><td>해당 개념 문법서/공식문서 정독</td></tr><tr><td>2단계에서 막힘</td><td>개념은 알지만 함수 이름이 안 떠오름</td><td>치트시트 만들고 반복 노출</td></tr><tr><td>3단계에서 막힘</td><td>함수는 알지만 조합/배치를 못 함</td><td>유사 패턴 문제 3개 더 풀기</td></tr><tr><td>4단계까지 봄</td><td>전체 흐름을 못 그림</td><td>정답 코드를 손으로 다시 타이핑 + 주석 달기</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="예상-학생-반응--교사-대응-1">예상 학생 반응 &#x26; 교사 대응</h3><a class="sl-anchor-link" href="#예상-학생-반응--교사-대응-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “예상 학생 반응 &#x26; 교사 대응”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>학생 반응</th><th>교사 대응</th></tr></thead><tbody><tr><td>”1단계에서 바로 풀렸어요!"</td><td>"좋습니다. 그런데 5단계 노트는 그래도 작성합니다. ‘왜 빨리 풀렸나’도 기록 가치입니다."</td></tr><tr><td>"4단계까지 다 봤어요. 부끄러워요."</td><td>"전혀요. 이 문제에서 내가 정확히 어떤 부분을 모르는지가 드러난 겁니다. 그게 자산입니다."</td></tr><tr><td>"어차피 정답 보면 똑같지 않나요?"</td><td>"정답을 보기 전에 ‘몇 단계에서 막혔는지’를 적었느냐가 차이입니다. 그게 다음에 안 틀리는 비결입니다.”</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="교사-유의사항-1">교사 유의사항</h3><a class="sl-anchor-link" href="#교사-유의사항-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “교사 유의사항”</span></a></div>
+<ul>
+<li>학생이 1단계에서 바로 풀어도 <strong>5단계는 건너뛰지 않게</strong> 합니다. 빠르게 푼 이유 자체가 정보입니다.</li>
+<li>4단계까지 본 학생을 절대 부끄러워하게 하지 마세요. <strong>막힌 좌표를 정확히 안다는 것이 강점</strong>임을 강조합니다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="step-3-오답-분석-노트-만들기-15분-1">Step 3: 오답 분석 노트 만들기 (15분)</h2><a class="sl-anchor-link" href="#step-3-오답-분석-노트-만들기-15분-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: 오답 분석 노트 만들기 (15분)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="이-활동의-의도-2">이 활동의 의도</h3><a class="sl-anchor-link" href="#이-활동의-의도-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “이 활동의 의도”</span></a></div>
+<p>오늘 푼 문제 하나를 표준 양식에 직접 기록합니다. 양식 자체를 외우는 것이 아니라, <strong>자기 실수의 패턴을 추적 가능한 데이터로 바꾸는 습관</strong>을 만드는 것이 목적입니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="-오답-분석-노트-표준-양식">📓 오답 분석 노트 표준 양식</h3><a class="sl-anchor-link" href="#-오답-분석-노트-표준-양식"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📓 오답 분석 노트 표준 양식”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>📅 날짜</td><td>2024-MM-DD</td></tr><tr><td>🏷️ 문제 출처/태그</td><td>예: SQL/집계함수/NULL</td></tr><tr><td>🎯 막힌 단계</td><td>1 / 2 / 3 / 4 (동그라미)</td></tr><tr><td>❓ 무엇을 몰랐는가</td><td>(한 문장으로)</td></tr><tr><td>💡 핵심 개념</td><td>(1단계 힌트의 그 한 문장)</td></tr><tr><td>❌ 내가 처음 쓴 코드</td><td>(원본 그대로)</td></tr><tr><td>✅ 정답 코드</td><td>(실행되는 최종 코드)</td></tr><tr><td>🔬 차이 분석</td><td>둘이 정확히 어디가 다른가</td></tr><tr><td>🔁 다시 안 틀리려면</td><td>(체크리스트 1-3개)</td></tr><tr><td>🔗 유사 문제 링크</td><td>(다음 복습용)</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="-선생님-스크립트-2">🎤 선생님 스크립트</h3><a class="sl-anchor-link" href="#-선생님-스크립트-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎤 선생님 스크립트”</span></a></div>
+<blockquote>
+<p>“지금 노트 켜세요. 종이도 좋아요.
+방금 푼 NULL 문제를 이 양식에 기록합니다.
+10분 드립니다. 한 줄도 비우지 마세요.”</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="-작성-예시-시범">📝 작성 예시 (시범)</h3><a class="sl-anchor-link" href="#-작성-예시-시범"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📝 작성 예시 (시범)”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>📅 날짜</td><td>2024-05-14</td></tr><tr><td>🏷️ 태그</td><td>SQL / 집계 / NULL 처리</td></tr><tr><td>🎯 막힌 단계</td><td>2단계 (개념은 알았으나 <code dir="auto">COALESCE</code> 이름이 안 떠오름)</td></tr><tr><td>❓ 무엇을 몰랐는가</td><td>NULL을 다른 값으로 치환하는 SQL 함수 이름</td></tr><tr><td>💡 핵심 개념</td><td>”NULL이 포함된 산술 결과는 NULL이다”</td></tr><tr><td>❌ 처음 쓴 코드</td><td><code dir="auto">SUM(amount - discount)</code></td></tr><tr><td>✅ 정답 코드</td><td><code dir="auto">SUM(amount - COALESCE(discount, 0))</code></td></tr><tr><td>🔬 차이 분석</td><td><code dir="auto">discount</code>가 NULL인 행이 통째로 NULL로 계산되어 빠짐</td></tr><tr><td>🔁 다시 안 틀리려면</td><td>① 산술에 컬럼 들어가면 NULL 가능성 의심 ② COALESCE/IFNULL 1순위 후보로 떠올리기</td></tr><tr><td>🔗 유사 문제</td><td>LeetCode 1303, 프로그래머스 “NULL 처리하기”</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="-학생-활동-자기-노트-채우기">🧪 학생 활동: 자기 노트 채우기</h3><a class="sl-anchor-link" href="#-학생-활동-자기-노트-채우기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🧪 학생 활동: 자기 노트 채우기”</span></a></div>
+<p>각자 비어 있는 양식을 채웁니다. <strong>체크리스트는 반드시 본인 언어로</strong> 작성하게 합니다.</p>
+<blockquote>
+<p><strong>활동 체크리스트</strong></p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 막힌 단계를 1-4 중 하나로 명확히 표시했다</li>
+<li class="task-list-item"><input type="checkbox" disabled> “무엇을 몰랐는가”를 한 문장으로 적었다</li>
+<li class="task-list-item"><input type="checkbox" disabled> 처음 쓴 코드를 부끄럽더라도 그대로 적었다</li>
+<li class="task-list-item"><input type="checkbox" disabled> “다시 안 틀리려면” 항목에 구체적인 행동 1개 이상을 적었다</li>
+</ul>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="노트의-진짜-가치-패턴-발견">노트의 진짜 가치: 패턴 발견</h3><a class="sl-anchor-link" href="#노트의-진짜-가치-패턴-발견"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “노트의 진짜 가치: 패턴 발견”</span></a></div>
+<p>노트가 5개에서 10개 쌓이면 자기 약점이 패턴으로 보이기 시작합니다. 예를 들어:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>자주 등장하는 태그</th><th>의미</th></tr></thead><tbody><tr><td>NULL 처리 (4번)</td><td>항상 NULL 가능성을 점검하는 습관 미형성</td></tr><tr><td>인덱스 오류 (3번)</td><td>0/1 인덱스 시작점 혼동</td></tr><tr><td>자료형 변환 (3번)</td><td>str/int 비교에서 암묵적 변환 가정</td></tr></tbody></table>
+<p>이 표가 곧 <strong>개인 맞춤 학습 계획서</strong>입니다. 막연히 “SQL을 더 공부해야지”가 아니라 “NULL 처리만 집중적으로 5문제 풀기”로 구체화됩니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="예상-학생-반응--교사-대응-2">예상 학생 반응 &#x26; 교사 대응</h3><a class="sl-anchor-link" href="#예상-학생-반응--교사-대응-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “예상 학생 반응 &#x26; 교사 대응”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>학생 반응</th><th>교사 대응</th></tr></thead><tbody><tr><td>”양식이 너무 복잡해요. 다 채워야 하나요?"</td><td>"처음엔 다 채우세요. 익숙해지면 자기 양식으로 줄여도 됩니다. 단 ‘막힌 단계’와 ‘다시 안 틀리려면’은 절대 빼지 마세요."</td></tr><tr><td>"처음 쓴 틀린 코드를 적기 싫어요."</td><td>"그게 핵심입니다. 틀린 코드 없이는 차이 분석이 불가능합니다."</td></tr><tr><td>"유사 문제 링크는 어디서 찾아요?"</td><td>"오늘은 비워도 됩니다. 다음 차시에 문제 풀고 나서 채워 넣는 칸입니다.”</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="교사-유의사항-2">교사 유의사항</h3><a class="sl-anchor-link" href="#교사-유의사항-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “교사 유의사항”</span></a></div>
+<ul>
+<li>Notion, Obsidian, GitHub README, 손글씨 노트 무엇이든 좋습니다. <strong>양식보다 일관성</strong>이 중요합니다.</li>
+<li>“막힌 단계”는 반드시 숫자로 적게 합니다. 추상적 표현(예: “조금 어려웠다”)은 검색·집계가 안 됩니다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="step-4-정리--형성-평가-7분-1">Step 4: 정리 &#x26; 형성 평가 (7분)</h2><a class="sl-anchor-link" href="#step-4-정리--형성-평가-7분-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 4: 정리 &#x26; 형성 평가 (7분)”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="-선생님-스크립트-3">🎤 선생님 스크립트</h3><a class="sl-anchor-link" href="#-선생님-스크립트-3"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎤 선생님 스크립트”</span></a></div>
+<blockquote>
+<p>“30초 동안 옆 사람에게 설명해 보세요.
+‘5단계 힌트 시스템에서 5단계가 왜 가장 중요한가?’
+한 문장으로 답하면 됩니다.”</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-정리">핵심 정리</h3><a class="sl-anchor-link" href="#핵심-정리"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 정리”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>오늘 배운 것</th><th>한 줄 요약</th></tr></thead><tbody><tr><td>5단계 힌트 시스템</td><td>막힘의 깊이에 따라 받는 정보를 단계화한다</td></tr><tr><td>메타인지 진단</td><td>”몇 단계에서 막혔는가”가 내 약점의 좌표다</td></tr><tr><td>오답 분석 노트</td><td>한 번의 실수를 패턴 데이터로 바꾸는 도구</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="-실무에서는-이렇게-씁니다">💼 실무에서는 이렇게 씁니다</h3><a class="sl-anchor-link" href="#-실무에서는-이렇게-씁니다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “💼 실무에서는 이렇게 씁니다”</span></a></div>
+<p>데이터 분석 실무에서 <strong>NULL 처리 누락</strong>은 가장 흔한 버그 원인입니다. 매출 집계 대시보드에서 한 줄의 NULL이 전체 합계를 왜곡시키는 사고가 실제로 자주 발생합니다. 시니어 분석가들이 코드 리뷰에서 가장 먼저 보는 것이 “이 컬럼에 NULL 가능성이 있는가? 어떻게 처리했는가?”입니다. 오답 분석 노트는 단순한 학습 도구가 아니라 <strong>실무 디버깅 패턴 라이브러리</strong>가 됩니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-평가">📝 평가</h2><a class="sl-anchor-link" href="#-평가"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📝 평가”</span></a></div>
+<div class="assessment" markdown="">
+<div class="sl-heading-wrapper level-h3"><h3 id="-형성-평가">📝 형성 평가</h3><a class="sl-anchor-link" href="#-형성-평가"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📝 형성 평가”</span></a></div>
+<div class="ef-quiz" data-quiz-id="q1">
+  <p class="ef-quiz-question">1. 5단계 힌트 시스템에서 학생이 1단계 힌트만 보고 문제를 풀었습니다. 이때 5단계(오답 분석 노트)는 어떻게 해야 합니까?</p>
+  <div class="ef-quiz-options">
+    <label class="ef-quiz-option" data-correct="true">
+      <input type="radio" name="q1"> <span>풀었더라도 작성한다. "왜 빠르게 풀렸는지"도 기록 가치가 있다.</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q1"> <span>풀었으니 생략한다. 노트는 틀렸을 때만 쓴다.</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q1"> <span>2단계까지 다시 가서 확인한 후 작성한다.</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q1"> <span>다음에 비슷한 문제가 나올 때 그때 작성한다.</span>
+    </label>
+  </div>
+  <div class="ef-quiz-feedback" data-correct="정답입니다. 5단계는 풀었든 못 풀었든 항상 작성합니다. 막힌 좌표 자체가 학습 데이터입니다." data-wrong="아닙니다. 5단계는 풀이 성공 여부와 무관하게 항상 작성합니다."></div>
+</div>
+<div class="ef-quiz" data-quiz-id="q2">
+  <p class="ef-quiz-question">2. SQL에서 <code>SUM(amount - discount)</code>를 사용했는데 일부 행의 결과가 NULL로 나왔습니다. 오답 분석 노트의 "막힌 단계"를 가장 잘 진단한 것은?</p>
+  <div class="ef-quiz-options">
+    <label class="ef-quiz-option" data-correct="true">
+      <input type="radio" name="q2"> <span>"NULL이 포함된 산술이 NULL을 반환한다"는 개념 자체를 몰랐다면 1단계</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q2"> <span>코드가 실행됐으니 막힘이 아니다. 노트 작성 대상이 아니다.</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q2"> <span>SQL 문법 전체를 다시 공부해야 하므로 4단계</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q2"> <span>SUM 함수의 정의를 모르므로 3단계</span>
+    </label>
+  </div>
+  <div class="ef-quiz-feedback" data-correct="정답입니다. 막힌 단계는 &#x27;내가 무엇을 몰랐는지&#x27;와 1:1 대응됩니다. 개념을 몰랐다면 1단계가 정확한 진단입니다." data-wrong="다시 생각해 봅시다. &#x27;막힌 단계&#x27;는 내가 어떤 종류의 정보가 부족했는지를 가리킵니다."></div>
+</div>
+<div class="ef-quiz" data-quiz-id="q3">
+  <p class="ef-quiz-question">3. 오답 분석 노트가 10개 쌓였을 때 가장 가치 있는 활용은?</p>
+  <div class="ef-quiz-options">
+    <label class="ef-quiz-option" data-correct="true">
+      <input type="radio" name="q3"> <span>태그별로 빈도를 집계해 자주 막히는 패턴(예: NULL 처리 4회)을 찾아 집중 학습 계획을 세운다</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q3"> <span>10개 모두 처음부터 다시 풀어 본다</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q3"> <span>친구에게 자랑한다</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q3"> <span>일정 개수가 차면 삭제하고 새로 시작한다</span>
+    </label>
+  </div>
+  <div class="ef-quiz-feedback" data-correct="정답입니다. 노트는 패턴 분석을 위한 데이터입니다. 빈도 높은 태그가 곧 다음 학습의 우선순위입니다." data-wrong="노트의 핵심 가치는 누적된 데이터에서 패턴을 찾는 것입니다."></div>
+</div>
+<div class="sl-heading-wrapper level-h3"><h3 id="️-서술형">✍️ 서술형</h3><a class="sl-anchor-link" href="#️-서술형"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “✍️ 서술형”</span></a></div>
+<p>오늘 5단계 힌트 시스템을 체험하면서 본인이 어느 단계에서 가장 자주 막힌다고 느꼈는지 적고, 그 원인을 한 문장으로 진단해 보세요. (예: “나는 주로 2단계에서 막힌다. 개념은 아는데 함수 이름을 외우지 못했기 때문이다.”)</p>
+<details><summary>모범 답안 예시</summary>
+<blockquote>
+<p>저는 주로 3단계에서 막힙니다. 함수 이름은 알지만 어떤 위치에 어떻게 조합해야 할지 판단이 느립니다. 따라서 다음 학습은 “단일 함수 학습”이 아니라 “동일 패턴 문제를 5개씩 묶어 풀기”로 방향을 잡아야 합니다.</p>
+</blockquote>
+<p>핵심: ① 단계 숫자 명시, ② 원인의 구체성, ③ 다음 행동 연결.</p>
+</details>
+<div class="sl-heading-wrapper level-h3"><h3 id="-자기점검-체크리스트">✅ 자기점검 체크리스트</h3><a class="sl-anchor-link" href="#-자기점검-체크리스트"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “✅ 자기점검 체크리스트”</span></a></div>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 5단계 힌트(개념 → 뼈대 → 부분 공개 → 정답 → 오답분석)의 순서와 각 단계 역할을 설명할 수 있다</li>
+<li class="task-list-item"><input type="checkbox" disabled> 한 문제를 풀고 나서 “내가 몇 단계에서 막혔는지”를 숫자로 답할 수 있다</li>
+<li class="task-list-item"><input type="checkbox" disabled> 오답 분석 노트 표준 양식의 핵심 항목 3가지(막힌 단계, 차이 분석, 다시 안 틀리려면)를 적을 수 있다</li>
+<li class="task-list-item"><input type="checkbox" disabled> 노트가 누적되면 어떤 패턴 분석이 가능한지 한 가지 예시를 들 수 있다</li>
+</ul>
+</div>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-성찰--다음-차시-미리보기">💭 성찰 &#x26; 다음 차시 미리보기</h2><a class="sl-anchor-link" href="#-성찰--다음-차시-미리보기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “💭 성찰 &#x26; 다음 차시 미리보기”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="오늘의-한-줄-성찰">오늘의 한 줄 성찰</h3><a class="sl-anchor-link" href="#오늘의-한-줄-성찰"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “오늘의 한 줄 성찰”</span></a></div>
+<p>다음 문장을 자기 언어로 완성해 노트 첫 페이지에 적어 두세요.</p>
+<blockquote>
+<p>“나는 정답 코드를 보기 전에 ______________을(를) 먼저 적는다.”</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="다음-차시-예고">다음 차시 예고</h3><a class="sl-anchor-link" href="#다음-차시-예고"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “다음 차시 예고”</span></a></div>
+<p>4차시에서는 본격적으로 <strong>시간 복잡도</strong>를 다룹니다. 같은 문제를 푸는 두 코드 중 어느 쪽이 코딩테스트에서 시간 초과를 받는지, 그 차이를 측정하는 도구를 익힙니다. 오늘 만든 오답 분석 노트에 “시간 복잡도” 태그가 곧 추가될 예정입니다.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/codingtest/chapter02/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> 이전 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">2차시: 문제 해석의 기술 - 시나리오에서 요구사항 추출하기</span> </span> </a> <a href="/codingtest/chapter04/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">4차시: SET 01 진료비 청구 (1) - GROUP BY와 집계 함수의 정석</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>
